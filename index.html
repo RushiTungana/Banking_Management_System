@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Banking Management System portfolio demo">
+  <title>Rushi Bank — Banking Management System</title>
+  <link rel="stylesheet" href="web/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>RUSHI<span class="brand-light"> BANK</span><small>PERSONAL BANKING DEMO</small></span></a>
+    <nav><a href="#overview">Overview</a><a href="#accounts">Accounts</a><a href="#activity">Transactions</a></nav>
+    <span class="demo-pill"><i></i> DEMO MODE</span>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR MONEY, AT A GLANCE</p><h1>Banking made <em>simple.</em></h1>
+        <p class="subcopy">A clean banking management dashboard built with HTML, CSS and JavaScript.</p></div>
+      <div class="welcome-date" id="todayLabel">—</div>
+    </section>
+
+    <section class="stats" id="overview">
+      <article class="stat-card featured"><div class="stat-head"><span>Total demo balance</span><span class="stat-icon">₹</span></div><strong id="totalBalance">₹0.00</strong><small>Across all saved demo accounts</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Total accounts</span><span class="stat-icon">▣</span></div><strong id="accountCount">0</strong><small>Accounts in this browser</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Transactions</span><span class="stat-icon">↗</span></div><strong id="transactionCount">0</strong><small>Recorded demo activities</small></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel" id="accounts">
+        <div class="panel-title"><div><p class="eyebrow">CUSTOMER MANAGEMENT</p><h2>Accounts</h2></div><button class="btn btn-primary" id="openCreate">＋ New account</button></div>
+        <div class="toolbar"><input id="searchAccounts" type="search" placeholder="Search name or account number…" aria-label="Search accounts"></div>
+        <div class="table-wrap"><table><thead><tr><th>Account</th><th>Customer</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+        <p class="empty hidden" id="emptyAccounts">No accounts yet. Create your first demo account.</p>
+      </div>
+
+      <aside class="panel actions-panel">
+        <p class="eyebrow">QUICK ACTIONS</p><h2>Manage funds</h2>
+        <form id="transactionForm">
+          <label for="txAccount">Select account</label><select id="txAccount" required><option value="">Choose an account</option></select>
+          <label for="txAmount">Amount (₹)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 500" required>
+          <div class="action-buttons"><button class="btn btn-primary" type="button" id="depositBtn">Deposit</button><button class="btn btn-outline" type="button" id="withdrawBtn">Withdraw</button></div>
+          <p class="form-note">Demo transactions only. No real money moves.</p>
+        </form>
+        <div class="tip"><strong>Need a fresh start?</strong><p>Use Reset demo data to clear accounts and transaction history saved in this browser.</p><button class="text-btn" id="resetBtn">Reset demo data</button></div>
+      </aside>
+    </section>
+
+    <section class="panel activity-panel" id="activity">
+      <div class="panel-title"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Transaction history</h2></div><span class="muted" id="activityCount">0 records</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Account</th><th>Type</th><th>Date</th><th>Amount</th><th>Balance after</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+      <p class="empty hidden" id="emptyTransactions">Transactions will appear here after a deposit or withdrawal.</p>
+    </section>
+    <footer><span>© <span id="year"></span> Rushi Bank · Portfolio project</span><span>HTML · CSS · JavaScript · localStorage</span></footer>
+  </main>
+
+  <dialog id="accountDialog">
+    <form id="accountForm" method="dialog" class="dialog-card">
+      <button class="close-btn" type="button" id="closeDialog" aria-label="Close">×</button>
+      <p class="eyebrow" id="dialogEyebrow">NEW CUSTOMER</p><h2 id="dialogTitle">Create account</h2>
+      <label for="customerName">Customer name</label><input id="customerName" maxlength="80" required placeholder="Enter full name">
+      <label for="customerEmail">Email address</label><input id="customerEmail" type="email" required placeholder="name@example.com">
+      <label for="openingBalance" id="balanceLabel">Opening balance (₹)</label><input id="openingBalance" type="number" min="0" step="0.01" value="0">
+      <p class="form-error" id="accountError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="btn btn-outline" id="cancelCreate">Cancel</button><button type="submit" class="btn btn-primary" id="saveAccountBtn">Create account</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="web/js/app.js"></script>
+</body>
+</html>
