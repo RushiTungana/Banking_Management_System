@@ -1,60 +1,152 @@
-# Banking Management System
+# Rushi Bank — Banking Management System
 
-A portfolio project with two parts:
+A responsive, browser-based banking management dashboard built using **HTML, CSS, and JavaScript**. This portfolio project demonstrates basic customer account management and banking transaction workflows.
 
-1. **Java + JDBC + MySQL console application** — demonstrates OOP, JDBC, SQL persistence, prepared statements, and transaction handling.
-2. **HTML + CSS + JavaScript web demo** — a responsive banking dashboard that can be deployed to Vercel. The included web demo uses browser `localStorage` so it works without a backend.
+> **Demo project only:** This application uses the browser's `localStorage`. It does not connect to a real bank, server, or shared database. No real money is transferred.
 
-> Educational portfolio simulation only. Do not use real customer information, real money, or treat this as a production banking system.
+## Project Overview
 
-## Run the Vercel web demo locally
-Open `index.html` directly in a browser, or run a local static server:
-```bash
-python -m http.server 8000
+Rushi Bank provides a simple dashboard to manage demo customer accounts and record deposits and withdrawals. The interface includes an overview, account management, quick fund actions, and transaction history.
+
+## Screenshots
+
+### 1. Dashboard overview
+![Banking dashboard overview](docs/screenshots/01-dashboard-overview.webp)
+
+### 2. Transaction history
+![Transaction history](docs/screenshots/02-transaction-history.webp)
+
+### 3. Manage funds — deposit and withdrawal
+![Manage funds](docs/screenshots/03-manage-funds.webp)
+
+### 4. Create customer account
+![Create account form](docs/screenshots/04-create-account.webp)
+
+## Technologies Used
+
+- **HTML5** — page structure and forms
+- **CSS3** — responsive layout, cards, tables, and modal styling
+- **JavaScript** — application logic, validation, CRUD operations, and transaction handling
+- **Browser LocalStorage** — saves demo accounts and transaction records in the current browser
+- **Vercel** — static website hosting
+
+## Features
+
+### Dashboard
+- Displays total demo balance.
+- Displays the number of accounts.
+- Displays the number of recorded transactions.
+- Provides navigation to Overview, Accounts, and Transactions.
+
+### Account management — CRUD
+- **Create:** Add a customer using name, email, and opening balance.
+- **Read:** View accounts and search by customer name or account number.
+- **Update:** Edit customer details.
+- **Delete:** Remove an account and its associated transaction history.
+
+### Fund management
+- Select an account.
+- Enter an amount.
+- Deposit funds.
+- Withdraw funds, subject to available-balance validation.
+- View updated balances.
+
+### Transaction history
+- Records deposit and withdrawal activity.
+- Displays a transaction reference, account number, transaction type, date, amount, and balance after the transaction.
+
+### Demo data controls
+- Includes sample accounts and transactions.
+- Provides a reset option to clear the demo data saved in the current browser.
+
+## Application Workflow
+
+1. Open the banking dashboard.
+2. The JavaScript application reads saved demo data from browser LocalStorage.
+3. The dashboard calculates and displays account and transaction summaries.
+4. Create a customer account or search existing accounts.
+5. Update customer information or delete an account when required.
+6. Select an account and perform a deposit or withdrawal.
+7. The application validates the amount and available balance.
+8. The account balance and transaction history are updated.
+9. Updated data is saved in LocalStorage and remains available in the same browser.
+
+## Project Structure
+
+```text
+Banking-Management-System/
+├── index.html
+├── README.md
+├── vercel.json
+└── web/
+    ├── css/
+    │   └── style.css
+    └── js/
+        └── app.js
 ```
-Then visit `http://localhost:8000`.
 
-## Deploy the web demo to Vercel
-1. Push this repository to GitHub.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Framework preset: **Other**.
-4. Build command: leave blank.
-5. Output directory: `.` (project root).
-6. Deploy.
+The screenshots and expanded project documentation in this documentation package are organized as:
 
-The `vercel.json` file provides clean static hosting configuration. No Java runtime or SQL database is required for this localStorage demo.
-
-## Important: localStorage vs online SQL
-- `localStorage` is suitable for a simple portfolio demonstration on one browser/device. Data stays in that browser, can be cleared by the user, and is not shared with other users or devices.
-- For a real multi-user web application, use an online backend/API and a hosted database (for example, managed MySQL or PostgreSQL). Never connect browser JavaScript directly to a database or expose database credentials in frontend code.
-- Vercel hosts the static frontend here. The Java JDBC console app is not automatically deployed by this static Vercel setup. To connect a web frontend to Java/MySQL, deploy the Java API on a Java-capable host and connect it to a hosted SQL database; set the API URL in frontend configuration.
-- This project currently keeps the Java JDBC console app and the localStorage web demo as separate implementations. They do not synchronize data.
-
-## Run the Java + JDBC + MySQL console application
-Requirements: JDK 17+, Maven 3.8+, MySQL 8+.
-1. Execute `src/main/resources/schema.sql` in MySQL Workbench.
-2. Configure `src/main/resources/db.properties`.
-3. Run:
-```bash
-mvn clean package
-mvn exec:java
+```text
+docs/
+├── PROJECT_DOCUMENTATION.md
+└── screenshots/
+    ├── 01-dashboard-overview.webp
+    ├── 02-transaction-history.webp
+    ├── 03-manage-funds.webp
+    └── 04-create-account.webp
 ```
 
-## Features in the web demo
-- Create accounts with a demo account number and customer name
-- Read, search, update and delete customer accounts (full CRUD)
-- Deposit and withdraw demo funds
-- View balance and transaction history
-- Search accounts
-- Responsive layout for desktop and mobile
-- Browser localStorage persistence
+## Run Locally
 
-## Java project structure
-- `model`: Account and BankTransaction
-- `dao`: BankingDAO and JdbcBankingDAO
-- `service`: validation and business rules
-- `util`: database connection
-- `Main`: console menu
+1. Download or clone this repository.
+2. Open the project folder.
+3. Open `index.html` in a modern web browser.
 
-## Security and production limitations
-This is not a real banking product. The web demo stores sample account data in browser storage without server-side authentication or authorization. It is intentionally for learning and portfolio demonstration only. A production financial application needs secure server-side identity, authorization, audit logging, encryption, backups, fraud controls, regulatory review, and a properly designed payment/banking integration.
+No package installation or build command is required for this static frontend.
+
+## Deploy on Vercel
+
+1. Push the project files to a GitHub repository.
+2. Sign in to [Vercel](https://vercel.com/) using GitHub.
+3. Select **Add New → Project** and import the repository.
+4. Configure the project:
+
+   | Setting | Value |
+   |---|---|
+   | Framework Preset | Other |
+   | Root Directory | `./` |
+   | Build Command | Leave blank |
+   | Output Directory | `.` |
+   | Install Command | Leave blank |
+
+5. Click **Deploy**.
+6. Open the generated Vercel URL and test the application.
+
+## Important Limitations
+
+- This is a frontend demo, not a production banking application.
+- Data is stored locally in each browser using LocalStorage.
+- Data is not synchronized between different users, browsers, or devices.
+- Clearing browser site data may remove saved demo records.
+- There is no real authentication, server-side authorization, payment processing, or bank integration.
+- Do not enter real financial or personal information.
+
+## Learning Outcomes
+
+- Building a responsive dashboard with HTML and CSS.
+- Using JavaScript to manage application state and user interactions.
+- Implementing Create, Read, Update, and Delete operations.
+- Validating form inputs and transaction amounts.
+- Updating account balances and maintaining transaction records.
+- Persisting browser-side data with LocalStorage.
+- Organizing and deploying a static frontend project using GitHub and Vercel.
+
+## Author
+
+**Rushi Tungana**  
+GitHub: [RushiTungana](https://github.com/RushiTungana)
+
+---
+
+*Developed as a portfolio / learning project.*
